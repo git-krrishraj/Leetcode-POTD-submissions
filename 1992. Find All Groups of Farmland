@@ -1,0 +1,39 @@
+//15th dec 26
+//medium
+class Solution {
+public:
+    void solve(vector<vector<int>>& land,vector<vector<int>>& vis,int i,int j,int& r,int& c)
+    {
+        if(land[i][j]==0)
+        return ;
+        vis[i][j]=1;
+        r=max(r,i);
+        c=max(c,j);
+        if(i-1>=0&&!vis[i][j])
+        solve(land,vis,i-1,j,r,c);
+        if(i+1<land.size()&&!vis[i+1][j])
+        solve(land,vis,i+1,j,r,c);
+        if(j-1>=0&&!vis[i][j-1])
+        solve(land,vis,i,j-1,r,c);
+        if(j+1<land[0].size()&&!vis[i][j+1])
+        solve(land,vis,i,j+1,r,c);
+        return ;
+    }
+    vector<vector<int>> findFarmland(vector<vector<int>>& land) {
+        vector<vector<int>> vis(land.size(),vector<int>(land[0].size(),0));
+        vector<vector<int>> ans;
+        for(int i=0;i<land.size();i++)
+        {
+            for(int j=0;j<land[i].size();j++)
+            {
+                if(land[i][j]==1&&!vis[i][j])
+                {
+                    int r=i,c=j;
+                    solve(land,vis,i,j,r,c);
+                    ans.push_back({i,j,r,c});
+                }
+            }
+        }
+        return ans;
+    }
+};
